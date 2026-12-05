@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marshall Motor School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a professional training provider talking to agencies, sheriffs and escort companies
+   IDEA an escort operations briefing: an intersection held by motors while a procession passes
+   PICTURE top-down city intersection, motors blocking cross traffic, a funeral procession rolling through
+   COLOUR night-black, white, signal blue, one cone-orange accent shared with the Academy
+   TYPE Barlow Condensed (highway-sign lettering) + Barlow
+   LAYOUT title and lead across the top, intersection band full width beneath; phones stack title, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#111418,#eceef1);--soft:light-dark(#545a63,#a3aab4);--rule:light-dark(#e1e4e8,#262a30);--panel:light-dark(#f2f4f7,#15181c);--night:#0d0f12;--white:#f5f6f8;--blue:#3a7bff;--cone:#ff5b14;--chrome:#c4cad2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,4.8vw,60px)}
+h2{font-size:clamp(32px,3.6vw,46px)}
+h3{font-size:23px;font-weight:700}
+p{margin:0 0 1em}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font:700 18px "Barlow Condensed",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.go{background:var(--white);color:var(--night)}
+.go:hover{background:#fff}
+.ghost{border-color:var(--chrome);color:var(--white)}
+.ghost:hover{background:rgba(255,255,255,.08)}
+.div{background:#000;color:var(--chrome);font-size:14px}
+.div .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;padding:6px max(5vw,16px)}
+.div a{text-decoration:none;padding:4px 0}
+.div a[aria-current]{color:#fff;font-weight:600;border-bottom:2px solid var(--blue)}
+nav{position:sticky;top:0;z-index:10;background:var(--night);color:var(--white);border-bottom:1px solid #22262c}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.mark b{font:800 22px "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.mark small{display:block;font-size:13px;color:var(--chrome);line-height:1}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:600;font-size:16px;display:inline-block;padding:10px 0}
+nav ul a:hover{color:#8fb3ff}
+nav .btn{min-height:44px}
+.hero{background:var(--night);color:var(--white)}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 56px;align-items:end;padding-top:clamp(36px,5vw,72px);padding-bottom:28px}
+.top p{color:#cdd2d9;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.scene{display:block;width:100%;height:clamp(260px,34vw,420px)}
+.cap{display:block;font-size:14px;color:var(--chrome);padding:10px max(5vw,16px) 18px}
+@media(max-width:860px){.top{grid-template-columns:1fr}}
+.creds{background:#000;color:var(--white);padding:18px max(5vw,16px)}
+.creds ul{max-width:1240px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 28px}
+.creds li{border-left:3px solid var(--blue);padding-left:12px;font-weight:600;line-height:1.3}
+.creds li span{display:block;font-weight:400;font-size:14px;color:var(--chrome)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.head p{color:var(--soft);margin:0}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font:700 15px Barlow,sans-serif;color:var(--soft);border-bottom:2px solid var(--ink);padding:10px 12px 10px 0}
+td{border-bottom:1px solid var(--rule);padding:16px 12px 16px 0;vertical-align:top}
+td:first-child{font:700 21px/1.15 "Barlow Condensed",sans-serif;width:26%}
+td.len{white-space:nowrap;font-weight:600}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:16px;border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);color:var(--soft);font:600 14px Barlow,sans-serif;flex:none}.stack td:first-child::before{content:none}.stack td.wide{display:block}.stack td.wide::before{display:block}}
+.esc{background:var(--panel)}
+.leap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.leap svg{width:100%;height:130px;display:block;border-radius:4px;background:#1b1e23;margin-bottom:12px}
+.leap p{font-size:16px;color:var(--soft)}
+@media(max-width:900px){.leap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.leap{grid-template-columns:1fr}}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.who div{padding:18px 20px 6px 0}
+.who p{font-size:16px;color:var(--soft)}
+@media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.who{grid-template-columns:1fr}}
+.flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule)}
+.flow li::before{content:counter(f);width:40px;height:40px;border-radius:50%;background:var(--night);color:#fff;display:grid;place-items:center;font:800 20px "Barlow Condensed",sans-serif}
+:root[data-theme=dark] .flow li::before{background:var(--blue)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .flow li::before{background:var(--blue)}}
+.flow b{display:block;font-size:18px}
+.flow span{color:var(--soft);font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.bio{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 48px;align-items:start}
+.photo{aspect-ratio:4/5;border-radius:4px;background:repeating-linear-gradient(135deg,var(--panel) 0 14px,var(--bg) 14px 28px);border:2px dashed var(--rule);display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft);font-weight:600}
+@media(max-width:760px){.bio{grid-template-columns:1fr}.photo{aspect-ratio:16/10}}
+.req{background:var(--night);color:var(--white)}
+.req p{color:#cdd2d9}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+form label{display:grid;gap:6px;font-weight:600;font-size:16px}
+form .full{grid-column:1/-1}
+input,select{min-height:48px;font:16px Barlow,sans-serif;padding:0 12px;border:2px solid #39404a;border-radius:4px;background:#15181c;color:#fff;width:100%}
+#msg{grid-column:1/-1;min-height:1.5em;margin:0;font-weight:600;color:#fff}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+footer{background:#000;color:var(--chrome);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:24px 40px}
+footer h3{color:var(--white);font-size:20px;margin-bottom:8px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:3px 0}
+footer .legal{grid-column:1/-1;border-top:1px solid #22262c;padding-top:16px;font-size:14px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="div"><div class="wrap"><a href="https://claude.ai/artifact/Cnna1hGizoeHesk8p9gtAA">Marshall Motor Academy: civilian riders</a><a href="#top" aria-current="page">Marshall Motor School: law enforcement and escort</a></div></div>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Marshall Motor School home">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L34 8 V19 C34 28 28 34 20 37 C12 34 6 28 6 19 V8 Z" fill="none" stroke="#c4cad2" stroke-width="2.5"/><circle cx="20" cy="20" r="8.5" fill="none" stroke="#f5f6f8" stroke-width="2.5"/><circle cx="20" cy="20" r="3" fill="#3a7bff"/><path d="M11.5 20h-3M31.5 20h-3M20 11.5v-3" stroke="#f5f6f8" stroke-width="2.5"/></svg>
+      <span><b>MARSHALL MOTOR SCHOOL</b><small>Law enforcement and escort training</small></span>
+    </a>
+    <ul>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#escort">Escort</a></li>
+      <li><a href="#instructor">Instructor</a></li>
+    </ul>
+    <a class="btn go" href="#request">Request a proposal</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap top" style="padding-inline:max(5vw,16px)">
+    <h1>Motor officer and escort training, taught by a motor officer since 1995.</h1>
+    <div>
+      <p>On-site training for police motor units, sheriff's offices and escort companies: basic motor school, in-service, instructor development and escort procedure.</p>
+      <div class="acts"><a class="btn go" href="#request">Request a proposal</a><a class="btn ghost" href="#programs">See programs</a></div>
+    </div>
+  </div>
+  <svg class="scene" id="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Top-down view of a city intersection: two police motorcycles hold cross traffic while a funeral procession led by motors drives through">
+    <defs>
+      <g id="m"><ellipse cx="3" cy="4" rx="34" ry="10" fill="#000" opacity=".35"/><rect x="-32" y="-4" width="18" height="8" rx="4" fill="#050505"/><rect x="15" y="-3.5" width="17" height="7" rx="3.5" fill="#050505"/><path d="M-24,-7 C-8,-10 13,-9 19,-4 L19,4 C13,9 -8,10 -24,7 Z" fill="#eef1f4"/><rect x="-29" y="-10" width="10" height="20" rx="2" fill="#2b2f36"/><line x1="14" y1="-13" x2="14" y2="13" stroke="#c4cad2" stroke-width="2.5" stroke-linecap="round"/><rect x="16" y="-12" width="3" height="4" fill="#ff3b3b"/><rect x="16" y="8" width="3" height="4" fill="#3a7bff"/><ellipse cx="-3" cy="0" rx="6.5" ry="11" fill="#14223b"/><circle cx="-1" cy="0" r="6" fill="#fafafa"/></g>
+      <g id="car"><rect x="-46" y="-16" width="96" height="36" rx="10" fill="#000" opacity=".3" transform="translate(3,3)"/><rect x="-46" y="-17" width="92" height="34" rx="10" style="fill:var(--c,#8a9099)"/><rect x="8" y="-13" width="18" height="26" rx="4" fill="#9fb3c8" opacity=".85"/><rect x="-34" y="-13" width="12" height="26" rx="3" fill="#9fb3c8" opacity=".6"/><circle cx="44" cy="-11" r="3" fill="#ffe9a6"/><circle cx="44" cy="11" r="3" fill="#ffe9a6"/><rect x="30" y="-21" width="10" height="6" fill="#ff5b14"/></g>
+      <g id="hearse"><rect x="-68" y="-16" width="140" height="36" rx="10" fill="#000" opacity=".3" transform="translate(3,3)"/><rect x="-68" y="-18" width="136" height="36" rx="10" fill="#1a1b1e"/><rect x="-60" y="-14" width="86" height="28" rx="5" fill="#2a2c31"/><rect x="30" y="-14" width="18" height="28" rx="4" fill="#6f8296"/><circle cx="66" cy="-12" r="3" fill="#ffe9a6"/><circle cx="66" cy="12" r="3" fill="#ffe9a6"/></g>
+      <g id="wait"><rect x="-17" y="-38" width="34" height="76" rx="10" fill="#5d6470"/><rect x="-13" y="-30" width="26" height="16" rx="4" fill="#9fb3c8" opacity=".7"/></g>
+    </defs>
+    <rect width="1200" height="420" fill="#2a2e34"/>
+    <g id="blocks"></g>
+    <rect x="0" y="130" width="1200" height="170" fill="#1d2024"/>
+    <rect x="530" y="0" width="150" height="420" fill="#1d2024"/>
+    <g id="grit"></g>
+    <path d="M0 213 H515 M695 213 H1200 M0 217 H515 M695 217 H1200" stroke="#e8c547" stroke-width="2.5"/>
+    <path d="M0 257 H515 M695 257 H1200" stroke="#f5f6f8" stroke-width="2" stroke-dasharray="26 22" opacity=".55"/>
+    <path d="M605 0 V112 M605 318 V420" stroke="#e8c547" stroke-width="4"/>
+    <g id="walks" fill="#f5f6f8" opacity=".75"></g>
+    <use href="#wait" x="640" y="58"/>
+    <use href="#wait" x="570" y="372" transform="rotate(180 570 372)"/>
+    <use href="#m" transform="translate(640 112) rotate(90) scale(1.05)"/>
+    <use href="#m" transform="translate(570 318) rotate(-90) scale(1.05)"/>
+    <g id="proc">
+      <use href="#m" x="0" y="238"/><use href="#m" x="-30" y="280"/>
+      <use href="#hearse" x="-180" y="258"/>
+      <use href="#car" x="-340" y="258" style="--c:#7d8590"/>
+      <use href="#car" x="-470" y="258" style="--c:#4a5a6e"/>
+      <use href="#car" x="-600" y="258" style="--c:#9aa1aa"/>
+      <use href="#car" x="-730" y="258" style="--c:#6b4d3a"/>
+      <use href="#m" x="-850" y="258"/>
+      <animateTransform attributeName="transform" type="translate" from="-80 0" to="2150 0" dur="20s" repeatCount="indefinite"/>
+    </g>
+  </svg>
+  <span class="cap">Two motors hold the intersection while the procession passes, then leapfrog ahead to the next one.</span>
+</header>
+
+<section class="creds" aria-label="Credentials">
+  <ul>
+    <li>Motor officer since 1995<span>Call sign Motor-190</span></li>
+    <li>IPTM Master Certified<span>Police motorcycle instructor</span></li>
+    <li>MSF RiderCoach<span>Certified instructor</span></li>
+    <li>Rider's Edge Master Instructor<span>Harley-Davidson</span></li>
+    <li>Escort training<span>Funeral, dignitary and event escorts</span></li>
+  </ul>
+</section>
+
+<section class="band" id="programs">
+  <div class="wrap">
+    <div class="head">
+      <h2>Programs for motor units and escort teams.</h2>
+      <p>Every program is delivered at your range, on your bikes, and built around your agency's policy. Lengths below are typical starting points; each proposal is set to your riders and schedule.</p>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Program</th><th>For</th><th>What it covers</th><th>Typical length</th></tr></thead>
+        <tbody id="prog"></tbody>
+      </table>
+    </div>
+    <p class="note">Whether hours count toward your state's officer training requirements (such as POST credit) depends on your state and is confirmed in each proposal.</p>
+  </div>
+</section>
+
+<section class="band esc" id="escort">
+  <div class="wrap">
+    <div class="head">
+      <h2>Escort work is a team skill. We train it as one.</h2>
+      <p>Funeral, dignitary and event escorts all run on the same core: hold the intersection, protect the procession, and leapfrog ahead without ever leaving a gap.</p>
+    </div>
+    <ol class="leap" id="leap"></ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Who we train</h2>
+      <div class="who" style="margin-top:20px">
+        <div><h3>Police motor units</h3><p>New motor officers, in-service and instructor development.</p></div>
+        <div><h3>Sheriff's offices</h3><p>Motor deputies, escort details and court-ordered transports.</p></div>
+        <div><h3>Escort companies</h3><p>Private funeral and event escort riders.</p></div>
+        <div><h3>Event organizers</h3><p>Motorcades, parades and charity rides.</p></div>
+      </div>
+    </div>
+    <div>
+      <h2>How it works</h2>
+      <ol class="flow" style="margin-top:20px">
+        <li><div><b>Needs call</b><span>Your riders, bikes, range and the gap you want closed.</span></div></li>
+        <li><div><b>Proposal</b><span>Course outline, schedule and quote, written to your policy.</span></div></li>
+        <li><div><b>On-site training</b><span>Range and classroom at your location, on your equipment.</span></div></li>
+        <li><div><b>Evaluation</b><span>Written evaluation for each rider and certificates of completion.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="instructor" style="padding-top:0">
+  <div class="wrap bio">
+    <div class="photo">Photo: Barry instructing a motor class<br>(add your photo here)</div>
+    <div>
+      <h2>Barry Marshall, Motor-190</h2>
+      <p style="margin-top:14px;font-size:18px">On police motorcycles since 1995. IPTM Master Certified, an MSF RiderCoach, and a Rider's Edge Master Instructor for Harley-Davidson, featured in a Harley-Davidson Annual Report.</p>
+      <p style="font-size:18px">Barry has trained new riders, Harley riders and motor officers. Marshall Motor School brings that experience to your unit: the standard you expect from motor school, taught by someone who has ridden it for three decades.</p>
+      <p style="color:var(--soft);font-size:14px">Draft bio for Barry to review. Add agency name and assignments if department policy allows.</p>
+      <p><a class="btn" style="border-color:var(--rule)" href="https://claude.ai/artifact/Cnna1hGizoeHesk8p9gtAA">Civilian rider? Visit Marshall Motor Academy</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band req" id="request">
+  <div class="wrap two">
+    <div>
+      <h2>Request a proposal</h2>
+      <p style="margin-top:14px">Tell us about your unit or team. You'll get a course outline, schedule options and a quote.</p>
+      <p>Mockup only: this form is not connected yet.</p>
+    </div>
+    <form id="rf" novalidate>
+      <label>Agency or company<input id="f-org" autocomplete="organization" required></label>
+      <label>Your name and rank<input id="f-name" autocomplete="name" required></label>
+      <label>Email<input id="f-email" type="email" autocomplete="email" required></label>
+      <label>Phone<input id="f-phone" type="tel" autocomplete="tel"></label>
+      <label>Program<select id="f-prog"></select></label>
+      <label>Number of riders<input id="f-n" type="number" min="1" inputmode="numeric" value="6"></label>
+      <div class="full"><button class="btn go" type="submit">Send request</button></div>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><h3>Marshall Motor School</h3><p>Law enforcement and escort motorcycle training. On-site, on your bikes, to your policy.</p></div>
+    <div><h3>Programs</h3><ul id="fprog"></ul></div>
+    <div><h3>Also</h3><ul><li><a href="https://claude.ai/artifact/Cnna1hGizoeHesk8p9gtAA">Marshall Motor Academy</a></li><li>marshallmotorschool.com</li></ul></div>
+    <p class="legal">IPTM, MSF, Rider's Edge and Harley-Davidson are names of their respective owners, mentioned only to describe the instructor's certifications; they do not endorse Marshall Motor School. Mockup: program lengths are typical ranges, and photos and details are placeholders. © 2026 Marshall Motor School.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const progs=[
+    ["Basic Police Motorcycle Operator","New motor officers","Slow-speed patterns, braking, cornering, obstacle avoidance, low-speed and high-speed control, motor policy.","About 80 hrs"],
+    ["Motor In-Service","Working motor officers","Annual refresher on the patterns, braking and skills that fade, with an evaluation ride.","8 to 16 hrs"],
+    ["Motor Instructor Development","Senior motor officers","How to run a range, set patterns, coach riders and evaluate them to a standard.","40 to 80 hrs"],
+    ["Escort Procedure","Motor units and deputies","Funeral, dignitary and event escorts, leapfrog, intersection control and radio discipline.","8 to 24 hrs"],
+    ["Escort Rider Course","Private escort companies","Escort procedure plus the riding skills and liability awareness a private team needs.","16 to 24 hrs"],
+    ["Advanced Control","Any motor rider","Tight-space patterns, emergency braking and swerving, riding under pressure.","8 hrs"]
+  ];
+  document.getElementById('prog').innerHTML=progs.map(p=>`<tr><td>${p[0]}</td><td data-l="For">${p[1]}</td><td class="wide" data-l="Covers">${p[2]}</td><td class="len" data-l="Length">${p[3]}</td></tr>`).join('');
+  document.getElementById('f-prog').innerHTML=progs.map(p=>`<option>${p[0]}</option>`).join('')+'<option>Not sure yet</option>';
+  document.getElementById('fprog').innerHTML=progs.map(p=>`<li>${p[0]}</li>`).join('');
+
+  const road='<rect width="240" height="130" fill="#2a2e34"/><rect x="0" y="45" width="240" height="40" fill="#1d2024"/><rect x="100" y="0" width="40" height="130" fill="#1d2024"/>';
+  const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+  const car=x=>`<rect x="${x}" y="58" width="24" height="14" rx="4" fill="#8a9099"/>`;
+  const leap=[
+    ["Lead motors take the intersection","Two motors run ahead, stop cross traffic and hold before the procession arrives.",road+dot(118,36,'#3a7bff')+dot(122,94,'#3a7bff')+car(10)+car(40)],
+    ["Hold and protect","Motors stay posted until the last vehicle clears. No gaps for cross traffic.",road+dot(118,36,'#3a7bff')+dot(122,94,'#3a7bff')+car(80)+car(110)+car(140)],
+    ["Leapfrog ahead","Released motors pass the procession safely and set up the next intersection.",road+dot(60,52,'#ff5b14')+car(150)+car(180)+`<path d="M60 52 C120 40 170 40 220 52" fill="none" stroke="#ff5b14" stroke-width="3" stroke-dasharray="6 5"/>`],
+    ["Debrief","Every training escort ends with a walk-through of what worked and what to tighten.",'<rect width="240" height="130" fill="#1b1e23"/><rect x="70" y="16" width="100" height="98" rx="4" fill="#f5f6f8"/><path d="M84 42h70M84 60h56M84 78h64M84 96h40" stroke="#545a63" stroke-width="5" stroke-linecap="round"/>']
+  ];
+  document.getElementById('leap').innerHTML=leap.map((l,i)=>`<li><svg viewBox="0 0 240 130" aria-hidden="true">${l[2]}</svg><h3>${i+1}. ${l[0]}</h3><p>${l[1]}</p></li>`).join('');
+
+  let s=190;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  let g='';for(let i=0;i<700;i++){const x=rnd()*1200,y=rnd()*420;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rnd()*1.3+.3).toFixed(2)}" fill="${rnd()>.5?'#33373d':'#15171a'}"/>`}
+  document.getElementById('grit').innerHTML=g;
+  const b=[[0,0,515,115],[695,0,505,115],[0,315,515,105],[695,315,505,105]];
+  document.getElementById('blocks').innerHTML=b.map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="14" fill="#353a41"/><rect x="${r[0]+12}" y="${r[1]+12}" width="${r[2]-24}" height="${r[3]-24}" rx="8" fill="#2c3036"/>`).join('');
+  let w='';for(let y=138;y<296;y+=16){w+=`<rect x="510" y="${y}" width="18" height="9"/><rect x="682" y="${y}" width="18" height="9"/>`}
+  for(let x=538;x<676;x+=16){w+=`<rect x="${x}" y="114" width="9" height="14"/><rect x="${x}" y="302" width="9" height="14"/>`}
+  document.getElementById('walks').innerHTML=w;
+  const sc=document.getElementById('scene');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){try{sc.pauseAnimations();sc.setCurrentTime(7)}catch(e){}}
+
+  const f=document.getElementById('rf'),msg=document.getElementById('msg');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const em=document.getElementById('f-email').value.trim();
+    if(!document.getElementById('f-org').value.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='Please add your agency and a valid email.';return}
+    msg.textContent='Request captured. (Mockup only: nothing was sent.)';
+  });
+}
+</script>
+</body>
+</html>

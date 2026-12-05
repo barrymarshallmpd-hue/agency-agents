@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marshall Motor School</title>
+<title>Marshall Motor Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,6 +34,13 @@ p{margin:0 0 1em}
 .go:hover{background:#ff7a3d}
 .ghost{border-color:var(--paint);color:var(--paint)}
 .ghost:hover{background:rgba(244,241,232,.1)}
+.div{background:#000;color:var(--chrome);font-size:14px}
+.div .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;max-width:none;padding:6px max(5vw,16px)}
+.div a{text-decoration:none;padding:4px 0}
+.div a[aria-current]{color:#fff;font-weight:600;border-bottom:2px solid var(--cone)}
+.lebar{background:var(--asphalt);color:var(--paint)}
+.lebar .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.lebar p{margin:0;color:var(--chrome);max-width:40em}
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:var(--asphalt);color:var(--paint);border-bottom:1px solid #2b2d30}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px)}
@@ -61,7 +68,7 @@ nav .btn{min-height:44px}
 /* courses road */
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
 .intro p{color:var(--soft);margin:0}
-.road{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.road{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .road::before{content:"";position:absolute;left:0;right:0;top:22px;height:44px;background:var(--asphalt);border-radius:4px}
 .road::after{content:"";position:absolute;left:12px;right:12px;top:42px;border-top:4px dashed #f2c94c}
 .stop{position:relative;z-index:1}
@@ -72,7 +79,7 @@ nav .btn{min-height:44px}
 .stop h3{margin:2px 0 6px}
 .stop .who{font-weight:600;margin:0 0 6px}
 .stop p{font-size:16px;color:var(--soft);margin:0}
-@media(max-width:1000px){.road{grid-template-columns:repeat(3,minmax(0,1fr))}.road::before,.road::after{display:none}.stop .pin{margin:0 0 12px}}
+@media(max-width:1000px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}.road::before,.road::after{display:none}.stop .pin{margin:0 0 12px}}
 @media(max-width:600px){.intro{grid-template-columns:1fr}.road{grid-template-columns:1fr;padding-left:62px;gap:28px}.road::before{display:block;left:0;right:auto;top:0;bottom:0;width:44px;height:auto}.road::after{display:block;left:20px;right:auto;top:8px;bottom:8px;border-top:0;border-left:4px dashed #f2c94c}.stop .pin{position:absolute;left:-62px;top:-4px;margin:0;border-color:var(--asphalt)}}
 /* how it works */
 .how{background:var(--panel)}
@@ -129,11 +136,12 @@ footer .legal{grid-column:1/-1;border-top:1px solid #2b2d30;padding-top:16px;fon
 </style>
 </head>
 <body>
+<div class="div"><div class="wrap"><a href="#top" aria-current="page">Marshall Motor Academy: civilian riders</a><a href="https://claude.ai/artifact/KaAH3aePUJYD99wt3SWprU">Marshall Motor School: law enforcement and escort</a></div></div>
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Marshall Motor School home">
+    <a class="mark" href="#top" aria-label="Marshall Motor Academy home">
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#c9ced4" stroke-width="3"/><circle cx="20" cy="20" r="11" fill="none" stroke="#c9ced4" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M20 6 L27 30 H13 Z" fill="#ff5b14"/><rect x="11" y="28" width="18" height="4" rx="1" fill="#ff5b14"/><path d="M16.5 19h7l1 4h-9z" fill="#f4f1e8"/></svg>
-      <span><b>MARSHALL MOTOR SCHOOL</b><small>Motor-190 · since 1995</small></span>
+      <span><b>MARSHALL MOTOR ACADEMY</b><small>Rider training · since 1995</small></span>
     </a>
     <ul>
       <li><a href="#courses">Courses</a></li>
@@ -182,7 +190,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #2b2d30;padding-top:16px;fon
   <div class="wrap" style="padding-inline:max(5vw,16px)">
     <div class="copy">
       <h1>Motorcycle training from a motor officer who's been riding since 1995.</h1>
-      <p class="lead">Marshall Motor School takes you from your first ride in a parking lot to the slow-speed control police riders are known for. Video lessons, range cards, drills you film at home, and real coaching.</p>
+      <p class="lead">Marshall Motor Academy takes you from your first ride in a parking lot to the slow-speed control police riders are known for. Video lessons, range cards, drills you film at home, and real coaching.</p>
       <div class="acts">
         <a class="btn go" href="#courses">See the courses</a>
         <a class="btn ghost" href="#free">Get 10 free drills</a>
@@ -205,8 +213,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid #2b2d30;padding-top:16px;fon
 <section class="band" id="courses">
   <div class="wrap">
     <div class="intro">
-      <h2>One road, from the parking lot to the motor unit.</h2>
-      <p>Every course builds on the one before it, the same way police motor school does. Start where you are. Ground School opens first; the rest follow as the school grows.</p>
+      <h2>One road, from your first ride to full lock.</h2>
+      <p>Every course builds on the one before it, the same way police motor school does. Start where you are. Ground School opens first; the rest follow as the academy grows.</p>
     </div>
     <div class="road" id="road"></div>
   </div>
@@ -248,7 +256,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #2b2d30;padding-top:16px;fon
         <h2>I wore beige gloves because Jon did.</h2>
         <p>I grew up watching CHiPs. When I got on motors in 1995, I wore beige gloves for one reason: Jon wore them on TV.</p>
         <p>Then I found out the guys in black gloves had nowhere to jot down a plate number in a hurry. With beige, I could write it right on the back of my glove. It worked perfectly. I got lucky on that one.</p>
-        <p>Almost everything else, I learned the hard way, over three decades on police motorcycles and years of teaching new riders, Harley riders and motor officers. Marshall Motor School is everything I wish someone had taught me on day one.</p>
+        <p>Almost everything else, I learned the hard way, over three decades on police motorcycles and years of teaching new riders, Harley riders and motor officers. Marshall Motor Academy is everything I wish someone had taught me on day one.</p>
         <p class="sig">Barry Marshall, Motor-190</p>
         <p class="draft">Draft story copy for Barry to review and put in his own words.</p>
         <ul class="line">
@@ -257,7 +265,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #2b2d30;padding-top:16px;fon
           <li><b class="blank">Year</b> Rider's Edge Master Instructor, Harley-Davidson</li>
           <li><b class="blank">Year</b> Featured in the Harley-Davidson Annual Report</li>
           <li><b class="blank">Year</b> IPTM Master certification</li>
-          <li><b>2027</b> Marshall Motor School opens</li>
+          <li><b>2027</b> Marshall Motor Academy opens</li>
         </ul>
       </div>
     </div>
@@ -269,6 +277,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid #2b2d30;padding-top:16px;fon
     </div>
   </div>
 </section>
+
+<section class="band lebar"><div class="wrap"><div><h2>Law enforcement or escort team?</h2><p>Motor officer, in-service, instructor and escort training for agencies and escort companies runs under Marshall Motor School.</p></div><a class="btn go" href="https://claude.ai/artifact/KaAH3aePUJYD99wt3SWprU">Visit Marshall Motor School</a></div></section>
 
 <section class="band compare">
   <div class="wrap">
@@ -309,18 +319,18 @@ footer .legal{grid-column:1/-1;border-top:1px solid #2b2d30;padding-top:16px;fon
 <footer class="band">
   <div class="wrap">
     <div>
-      <h3>Marshall Motor School</h3>
-      <p>Motorcycle training built on three decades of police motor experience. Online lessons now, range days next.</p>
+      <h3>Marshall Motor Academy</h3>
+      <p>Motorcycle training for everyday riders, built on three decades of police motor experience. Online lessons now, range days next.</p>
     </div>
     <div>
       <h3>Courses</h3>
-      <ul><li>Ground School</li><li>Street Craft</li><li>Full Lock</li><li>Long Haul</li><li>Motor Unit</li><li>Escort Division</li></ul>
+      <ul><li>Ground School</li><li>Street Craft</li><li>Full Lock</li><li>Long Haul</li><li><a href="https://claude.ai/artifact/KaAH3aePUJYD99wt3SWprU">Law enforcement and escort</a></li></ul>
     </div>
     <div>
       <h3>Follow</h3>
-      <ul><li>YouTube: @MarshallMotorSchool</li><li>Instagram: @MarshallMotorSchool</li><li>marshallmotorschool.com</li></ul>
+      <ul><li>YouTube: @MarshallMotor</li><li>Instagram: @MarshallMotor</li><li>marshallmotoracademy.com</li></ul>
     </div>
-    <p class="legal">MSF, Rider's Edge, Harley-Davidson and IPTM are names of their respective owners. They are mentioned only to describe the instructor's certifications and do not mean those organizations endorse Marshall Motor School. Online training does not replace a state-approved licensing course. © 2026 Marshall Motor School. Mockup: photos, dates and social handles are placeholders.</p>
+    <p class="legal">MSF, Rider's Edge, Harley-Davidson and IPTM are names of their respective owners. They are mentioned only to describe the instructor's certifications and do not mean those organizations endorse Marshall Motor Academy. Online training does not replace a state-approved licensing course. © 2026 Marshall Motor Academy. Mockup: photos, dates and social handles are placeholders.</p>
   </div>
 </footer>
 
@@ -330,9 +340,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #2b2d30;padding-top:16px;fon
     {n:"Ground School",tag:"Opens first",who:"Never ridden, or just starting.",what:"Controls, the friction zone, starting, stopping, turning and braking, the way every good course begins."},
     {n:"Street Craft",tag:"Next",who:"Licensed and building confidence.",what:"Lane position, intersections, scanning, curves and riding in a group."},
     {n:"Full Lock",tag:"Advanced",who:"Ready for real control.",what:"Tight U-turns, figure 8s, cone weaves and the police slow-speed patterns."},
-    {n:"Long Haul",tag:"Touring",who:"Riding farther and longer.",what:"Packing, fatigue, riding two-up, mountain roads and riding in any weather."},
-    {n:"Motor Unit",tag:"Agencies",who:"Officers and departments.",what:"Police motor patterns, tactical riding and instructor development."},
-    {n:"Escort Division",tag:"Agencies",who:"Escort teams.",what:"Funeral, dignitary and event escorts, team formations and procedure."}
+    {n:"Long Haul",tag:"Touring",who:"Riding farther and longer.",what:"Packing, fatigue, riding two-up, mountain roads and riding in any weather."}
   ];
   document.getElementById('road').innerHTML=courses.map((c,i)=>`<div class="stop${i?' later':''}"><div class="pin">${i+1}</div><div class="tag">${c.tag}</div><h3>${c.n}</h3><p class="who">${c.who}</p><p>${c.what}</p></div>`).join('');
 
