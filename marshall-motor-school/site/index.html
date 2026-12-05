@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marshall Motor School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a premium, confident motorcycle school website, straight-talking, not flashy
+   IDEA the police training range: asphalt, painted lines, orange cones, a figure 8 in a box
+   PICTURE a top-down range with a full-lock figure 8 and a motor officer riding it
+   COLOUR asphalt black, cone orange, painted-line white, chrome grey
+   TYPE Barlow Condensed (highway-sign lettering) + Barlow
+   LAYOUT hero range full-bleed with title in the left asphalt; stacks title, range, buttons on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1011);--ink:light-dark(#141516,#eeece6);--soft:light-dark(#55585c,#a9adb2);--rule:light-dark(#e3e1dc,#2a2c2f);--panel:light-dark(#f4f2ee,#18191b);--asphalt:#17181a;--cone:#ff5b14;--coneD:#c8410a;--paint:#f4f1e8;--chrome:#c9ced4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,4.6vw,58px)}
+h2{font-size:clamp(32px,3.8vw,48px)}
+h3{font-size:24px;font-weight:700}
+p{margin:0 0 1em}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;font:700 18px "Barlow Condensed",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--cone);outline-offset:2px}
+.go{background:var(--cone);color:#140800}
+.go:hover{background:#ff7a3d}
+.ghost{border-color:var(--paint);color:var(--paint)}
+.ghost:hover{background:rgba(244,241,232,.1)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--asphalt);color:var(--paint);border-bottom:1px solid #2b2d30}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.mark b{font:800 22px "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.mark small{display:block;font-size:13px;color:var(--chrome);line-height:1}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:600;font-size:16px;display:inline-block;padding:10px 0}
+nav ul a:hover{color:var(--cone)}
+nav .btn{min-height:44px}
+/* hero */
+.hero{position:relative;background:var(--asphalt);color:var(--paint)}
+.hero .copy{position:relative;z-index:2;max-width:500px;padding-block:clamp(40px,7vw,110px)}
+.hero p.lead{font-size:19px;color:#d9d6cd;max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.scene{display:block;width:100%;height:clamp(280px,48vw,440px)}
+@media(min-width:1200px){.scene{position:absolute;inset:0;height:100%}.hero .copy{min-height:620px;display:flex;flex-direction:column;justify-content:center}}
+@media(max-width:1199px){.hero{display:flex;flex-direction:column}.hero .wrap{order:0}.scene{order:1}.cap{order:2;padding:10px max(5vw,16px) 16px}.hero .copy{padding-bottom:28px}}
+.cap{position:absolute;z-index:2;right:max(5vw,16px);bottom:16px;font-size:14px;color:var(--chrome);background:rgba(23,24,26,.8);padding:4px 10px;border-radius:3px}
+@media(max-width:1199px){.cap{position:static;display:block;background:none;border-radius:0}}
+.creds{background:#0e0f10;color:var(--paint);padding:18px max(5vw,16px)}
+.creds ul{max-width:1240px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 28px}
+.creds li{border-left:3px solid var(--cone);padding-left:12px;font-weight:600;line-height:1.3}
+.creds li span{display:block;font-weight:400;font-size:14px;color:var(--chrome)}
+/* courses road */
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.intro p{color:var(--soft);margin:0}
+.road{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.road::before{content:"";position:absolute;left:0;right:0;top:22px;height:44px;background:var(--asphalt);border-radius:4px}
+.road::after{content:"";position:absolute;left:12px;right:12px;top:42px;border-top:4px dashed #f2c94c}
+.stop{position:relative;z-index:1}
+.stop .pin{width:44px;height:44px;margin:22px 0 22px 12px;border-radius:50%;background:var(--cone);color:#140800;display:grid;place-items:center;font:800 22px "Barlow Condensed",sans-serif;border:4px solid var(--asphalt);box-shadow:0 0 0 3px var(--cone)}
+.stop.later .pin{background:var(--chrome)}
+.stop.later{--tag:var(--soft)}
+.stop .tag{font-size:14px;font-weight:600;color:var(--tag,var(--cone))}
+.stop h3{margin:2px 0 6px}
+.stop .who{font-weight:600;margin:0 0 6px}
+.stop p{font-size:16px;color:var(--soft);margin:0}
+@media(max-width:1000px){.road{grid-template-columns:repeat(3,minmax(0,1fr))}.road::before,.road::after{display:none}.stop .pin{margin:0 0 12px}}
+@media(max-width:600px){.intro{grid-template-columns:1fr}.road{grid-template-columns:1fr;padding-left:62px;gap:28px}.road::before{display:block;left:0;right:auto;top:0;bottom:0;width:44px;height:auto}.road::after{display:block;left:20px;right:auto;top:8px;bottom:8px;border-top:0;border-left:4px dashed #f2c94c}.stop .pin{position:absolute;left:-62px;top:-4px;margin:0;border-color:var(--asphalt)}}
+/* how it works */
+.how{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}
+.steps svg{width:100%;height:140px;display:block;margin-bottom:14px;border-radius:4px;background:var(--asphalt)}
+.steps p{font-size:16px;color:var(--soft)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+/* instructor */
+.who2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:start}
+.photo{aspect-ratio:4/5;border-radius:4px;background:repeating-linear-gradient(135deg,var(--panel) 0 14px,var(--bg) 14px 28px);border:2px dashed var(--rule);display:grid;place-items:center;text-align:center;padding:20px;color:var(--soft);font-weight:600}
+.story p{font-size:18px}
+.story .sig{font:700 22px "Barlow Condensed",sans-serif;margin-top:8px}
+.draft{font-size:14px;color:var(--soft)}
+.line{list-style:none;margin:28px 0 0;padding:0;border-left:3px solid var(--rule)}
+.line li{position:relative;padding:0 0 16px 22px}
+.line li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--cone)}
+.line b{display:inline-block;min-width:4.5em;font-family:"Barlow Condensed",sans-serif;font-size:19px;white-space:nowrap}
+.line .blank{color:var(--soft);font-weight:500}
+.certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.cert{border:1px solid var(--rule);border-radius:4px;padding:14px;background:var(--panel)}
+.cert .slot{aspect-ratio:11/8.5;border:2px dashed var(--rule);border-radius:3px;display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:8px;margin-bottom:10px;background:var(--bg)}
+.cert b{display:block;line-height:1.25}
+.cert span{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.who2{grid-template-columns:1fr}.photo{aspect-ratio:16/10}.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* compare */
+.compare{background:var(--cone);color:#160800}
+.compare .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px 48px;align-items:center}
+.compare .btn{background:#160800;color:#fff}
+.vs{display:flex;flex-wrap:wrap;gap:8px}
+.vs span{background:#160800;color:#fff;font:700 18px "Barlow Condensed",sans-serif;padding:8px 14px;border-radius:3px}
+@media(max-width:800px){.compare .wrap{grid-template-columns:1fr}}
+/* free guide + gear */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 56px}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+label{width:100%;font-weight:600}
+input{flex:1 1 220px;min-height:48px;font:16px Barlow,sans-serif;padding:0 14px;border:2px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+#msg{width:100%;font-weight:600;min-height:1.5em;margin:0}
+.gear{list-style:none;margin:18px 0 0;padding:0}
+.gear li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--rule)}
+.gear svg{width:48px;height:48px}
+.gear b{display:block}
+.gear span{font-size:16px;color:var(--soft)}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+/* footer */
+footer{background:var(--asphalt);color:var(--chrome);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:24px 40px}
+footer h3{color:var(--paint);font-size:20px;margin-bottom:8px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:3px 0}
+footer .legal{grid-column:1/-1;border-top:1px solid #2b2d30;padding-top:16px;font-size:14px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Marshall Motor School home">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#c9ced4" stroke-width="3"/><circle cx="20" cy="20" r="11" fill="none" stroke="#c9ced4" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M20 6 L27 30 H13 Z" fill="#ff5b14"/><rect x="11" y="28" width="18" height="4" rx="1" fill="#ff5b14"/><path d="M16.5 19h7l1 4h-9z" fill="#f4f1e8"/></svg>
+      <span><b>MARSHALL MOTOR SCHOOL</b><small>Motor-190 · since 1995</small></span>
+    </a>
+    <ul>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#instructor">Instructor</a></li>
+      <li><a href="#free">Free drills</a></li>
+    </ul>
+    <a class="btn go" href="#free">Join the first class</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="scene" id="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Top-down view of a training range: a motorcycle rides a figure 8 around orange cones inside a box of painted lines">
+    <defs>
+      <radialGradient id="cone" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ff8a4d"/><stop offset="1" stop-color="#d9480c"/></radialGradient>
+      <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#17181a"/><stop offset=".42" stop-color="#17181a" stop-opacity=".92"/><stop offset=".58" stop-color="#17181a" stop-opacity="0"/></linearGradient>
+      <g id="c"><ellipse cx="5" cy="6" rx="15" ry="13" fill="#000" opacity=".35"/><rect x="-14" y="-14" width="28" height="28" rx="4" fill="#b53a08"/><circle r="11" fill="url(#cone)"/><circle r="6.5" fill="none" stroke="#f4f1e8" stroke-width="3"/><circle r="2.5" fill="#7a2604"/></g>
+      <path id="eight" d="M875,350 C935,250 1130,225 1130,350 C1130,475 935,450 875,350 C815,250 620,225 620,350 C620,475 815,450 875,350 Z"/>
+    </defs>
+    <rect width="1200" height="700" fill="#1c1d1f"/>
+    <g id="grit"></g>
+    <g fill="#f4f1e8" opacity=".85" id="stalls"></g>
+    <rect x="585" y="195" width="580" height="310" fill="none" stroke="#f2c94c" stroke-width="6" stroke-dasharray="26 16" opacity=".9"/>
+    <use href="#eight" fill="none" stroke="#000" stroke-width="16" opacity=".28"/>
+    <use href="#eight" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-dasharray="6 10" opacity=".45"/>
+    <g id="cones"></g>
+    <g id="bike">
+      <g transform="scale(1.5)">
+        <ellipse cx="3" cy="5" rx="40" ry="12" fill="#000" opacity=".35"/>
+        <rect x="-40" y="-5" width="22" height="10" rx="5" fill="#0a0a0a"/>
+        <rect x="19" y="-4.5" width="21" height="9" rx="4.5" fill="#0a0a0a"/>
+        <path d="M-30,-9 C-10,-13 16,-11 24,-5 L24,5 C16,11 -10,13 -30,9 Z" fill="#e9ecef"/>
+        <path d="M-30,-9 C-10,-13 16,-11 24,-5 L24,-1 C10,-4 -14,-4 -30,-3 Z" fill="#fff"/>
+        <rect x="-36" y="-12" width="12" height="24" rx="3" fill="#2b2f36"/>
+        <ellipse cx="8" cy="0" rx="10" ry="7" fill="#1f3a68"/>
+        <line x1="17" y1="-17" x2="17" y2="17" stroke="#c9ced4" stroke-width="3" stroke-linecap="round"/>
+        <rect x="20" y="-15" width="4" height="5" fill="#ff5b14"/><rect x="20" y="10" width="4" height="5" fill="#2f80ff"/>
+        <ellipse cx="-4" cy="0" rx="8" ry="14" fill="#14223b"/>
+        <path d="M2,-12 L15,-15 M2,12 L15,15" stroke="#14223b" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="-1" cy="0" r="7.5" fill="#fafafa"/><path d="M3,-5 A7.5 7.5 0 0 1 3 5" fill="none" stroke="#2b2f36" stroke-width="3"/>
+      </g>
+      <animateMotion id="ride" dur="11s" repeatCount="indefinite" rotate="auto"><mpath href="#eight"/></animateMotion>
+    </g>
+    <rect width="1200" height="700" fill="url(#fade)" class="fadeL"/>
+  </svg>
+  <div class="wrap" style="padding-inline:max(5vw,16px)">
+    <div class="copy">
+      <h1>Motorcycle training from a motor officer who's been riding since 1995.</h1>
+      <p class="lead">Marshall Motor School takes you from your first ride in a parking lot to the slow-speed control police riders are known for. Video lessons, range cards, drills you film at home, and real coaching.</p>
+      <div class="acts">
+        <a class="btn go" href="#courses">See the courses</a>
+        <a class="btn ghost" href="#free">Get 10 free drills</a>
+      </div>
+    </div>
+  </div>
+  <span class="cap">The figure 8 in a box: full lock, both directions, eyes up.</span>
+</header>
+
+<section class="creds" aria-label="Credentials">
+  <ul>
+    <li>MSF RiderCoach<span>Certified instructor</span></li>
+    <li>Rider's Edge Master Instructor<span>Harley-Davidson's new-rider program</span></li>
+    <li>IPTM Master Certified<span>Police motorcycle instructor</span></li>
+    <li>Motor officer since 1995<span>Call sign Motor-190</span></li>
+    <li>Harley-Davidson Annual Report<span>Featured teaching on the range</span></li>
+  </ul>
+</section>
+
+<section class="band" id="courses">
+  <div class="wrap">
+    <div class="intro">
+      <h2>One road, from the parking lot to the motor unit.</h2>
+      <p>Every course builds on the one before it, the same way police motor school does. Start where you are. Ground School opens first; the rest follow as the school grows.</p>
+    </div>
+    <div class="road" id="road"></div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>Watch it. Ride it. Film it. Get coached.</h2>
+    <div class="steps">
+      <div>
+        <svg viewBox="0 0 240 140" aria-hidden="true"><rect x="40" y="22" width="160" height="96" rx="6" fill="#2b2d30"/><rect x="48" y="30" width="144" height="80" rx="3" fill="#3a3d42"/><circle cx="120" cy="70" r="22" fill="#ff5b14"/><path d="M113 59 L131 70 L113 81 Z" fill="#160800"/></svg>
+        <h3>1. Watch the lesson</h3>
+        <p>Short videos shot on a real range. Each one teaches one skill, and why it matters on the street.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 240 140" aria-hidden="true"><rect width="240" height="140" fill="#1c1d1f"/><path d="M30 105 C80 20 160 20 210 105" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-dasharray="6 8" opacity=".6"/><use href="#c" x="60" y="70"/><use href="#c" x="120" y="45"/><use href="#c" x="180" y="70"/></svg>
+        <h3>2. Ride the drill</h3>
+        <p>Print the range card, set your cones in any empty lot, and practice the drill until it feels routine.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120 70 L92 128 M120 70 L148 128 M120 70 L120 130" stroke="#c9ced4" stroke-width="4" stroke-linecap="round"/><rect x="100" y="12" width="40" height="64" rx="7" fill="#0a0a0a" stroke="#c9ced4" stroke-width="3"/><circle cx="120" cy="28" r="6" fill="#2f80ff"/><circle cx="185" cy="40" r="7" fill="#ff5b14"/><text x="196" y="45" fill="#f4f1e8" font-size="14" font-family="Barlow,sans-serif">REC</text></svg>
+        <h3>3. Film your homework</h3>
+        <p>Set your phone on a tripod and record the drill. That video is your homework.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 240 140" aria-hidden="true"><rect x="62" y="14" width="116" height="114" rx="4" fill="#f4f1e8"/><rect x="62" y="14" width="116" height="20" rx="4" fill="#ff5b14"/><path d="M78 54 h60 M78 72 h80 M78 90 h50" stroke="#55585c" stroke-width="5" stroke-linecap="round"/><path d="M140 100 l10 10 l20 -26" fill="none" stroke="#1d8a4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>4. Get coached</h3>
+        <p>Your video is reviewed against the same standard police motor instructors use, with notes on what to fix next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="instructor">
+  <div class="wrap">
+    <div class="who2">
+      <div class="photo">Photo: Barry on the motor, early years<br>(add your best photo here)</div>
+      <div class="story">
+        <h2>I wore beige gloves because Jon did.</h2>
+        <p>I grew up watching CHiPs. When I got on motors in 1995, I wore beige gloves for one reason: Jon wore them on TV.</p>
+        <p>Then I found out the guys in black gloves had nowhere to jot down a plate number in a hurry. With beige, I could write it right on the back of my glove. It worked perfectly. I got lucky on that one.</p>
+        <p>Almost everything else, I learned the hard way, over three decades on police motorcycles and years of teaching new riders, Harley riders and motor officers. Marshall Motor School is everything I wish someone had taught me on day one.</p>
+        <p class="sig">Barry Marshall, Motor-190</p>
+        <p class="draft">Draft story copy for Barry to review and put in his own words.</p>
+        <ul class="line">
+          <li><b>1995</b> Assigned to motors</li>
+          <li><b class="blank">Year</b> MSF RiderCoach certification</li>
+          <li><b class="blank">Year</b> Rider's Edge Master Instructor, Harley-Davidson</li>
+          <li><b class="blank">Year</b> Featured in the Harley-Davidson Annual Report</li>
+          <li><b class="blank">Year</b> IPTM Master certification</li>
+          <li><b>2027</b> Marshall Motor School opens</li>
+        </ul>
+      </div>
+    </div>
+    <div class="certs">
+      <div class="cert"><div class="slot">Certificate photo</div><b>MSF RiderCoach</b><span>Motorcycle Safety Foundation</span></div>
+      <div class="cert"><div class="slot">Certificate photo</div><b>Rider's Edge Master Instructor</b><span>Harley-Davidson</span></div>
+      <div class="cert"><div class="slot">Certificate photo</div><b>IPTM Master Certified</b><span>Institute of Police Technology and Management</span></div>
+      <div class="cert"><div class="slot">Annual report page</div><b>Harley-Davidson Annual Report</b><span>Featured, pending Harley's permission to show the photo</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band compare">
+  <div class="wrap">
+    <div>
+      <h2>Which motorcycle course actually makes you a better rider?</h2>
+      <p style="font-size:18px;margin-top:12px">An instructor certified in MSF, Rider's Edge and IPTM compares them side by side: what each teaches, what each skips, and who each one is for. The first episode on the YouTube channel.</p>
+    </div>
+    <div>
+      <div class="vs"><span>MSF</span><span>Riding Academy</span><span>IPTM</span><span>Police motor school</span></div>
+      <p style="margin-top:18px"><a class="btn" href="#free">Get notified when it drops</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="free">
+  <div class="wrap two">
+    <div>
+      <h2>10 drills every new rider should own.</h2>
+      <p style="color:var(--soft);margin-top:12px">A free one-page range card with the ten drills that matter most, how to set the cones, and what good looks like. You'll also be first in line when Ground School opens.</p>
+      <form id="signup" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="btn go" type="submit">Send me the drills</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+    <div>
+      <h2>Gear to film your homework.</h2>
+      <ul class="gear">
+        <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="4" width="14" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 26 L14 44 M24 26 L34 44 M24 26 V44" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><div><b>Phone tripod with remote</b><span>Tall enough to film the whole drill from the side of the lot.</span></div></li>
+        <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 L34 38 H14 Z" fill="#ff5b14"/><rect x="9" y="37" width="30" height="5" rx="1" fill="#ff5b14"/><path d="M19.5 22h9l1.4 5h-11.8z" fill="#f4f1e8"/></svg><div><b>Practice cones</b><span>The same low cones motor schools use, so you set the range exactly like the cards.</span></div></li>
+        <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 44 V22 C12 18 18 18 18 22 V12 C18 8 24 8 24 12 V10 C24 6 30 6 30 10 V14 C30 10 36 10 36 14 V44 Z" fill="#d8c3a0" stroke="currentColor" stroke-width="2"/></svg><div><b>Riding gloves</b><span>Beige optional. Gear picks with links arrive with the first course.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h3>Marshall Motor School</h3>
+      <p>Motorcycle training built on three decades of police motor experience. Online lessons now, range days next.</p>
+    </div>
+    <div>
+      <h3>Courses</h3>
+      <ul><li>Ground School</li><li>Street Craft</li><li>Full Lock</li><li>Long Haul</li><li>Motor Unit</li><li>Escort Division</li></ul>
+    </div>
+    <div>
+      <h3>Follow</h3>
+      <ul><li>YouTube: @MarshallMotorSchool</li><li>Instagram: @MarshallMotorSchool</li><li>marshallmotorschool.com</li></ul>
+    </div>
+    <p class="legal">MSF, Rider's Edge, Harley-Davidson and IPTM are names of their respective owners. They are mentioned only to describe the instructor's certifications and do not mean those organizations endorse Marshall Motor School. Online training does not replace a state-approved licensing course. © 2026 Marshall Motor School. Mockup: photos, dates and social handles are placeholders.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const courses=[
+    {n:"Ground School",tag:"Opens first",who:"Never ridden, or just starting.",what:"Controls, the friction zone, starting, stopping, turning and braking, the way every good course begins."},
+    {n:"Street Craft",tag:"Next",who:"Licensed and building confidence.",what:"Lane position, intersections, scanning, curves and riding in a group."},
+    {n:"Full Lock",tag:"Advanced",who:"Ready for real control.",what:"Tight U-turns, figure 8s, cone weaves and the police slow-speed patterns."},
+    {n:"Long Haul",tag:"Touring",who:"Riding farther and longer.",what:"Packing, fatigue, riding two-up, mountain roads and riding in any weather."},
+    {n:"Motor Unit",tag:"Agencies",who:"Officers and departments.",what:"Police motor patterns, tactical riding and instructor development."},
+    {n:"Escort Division",tag:"Agencies",who:"Escort teams.",what:"Funeral, dignitary and event escorts, team formations and procedure."}
+  ];
+  document.getElementById('road').innerHTML=courses.map((c,i)=>`<div class="stop${i?' later':''}"><div class="pin">${i+1}</div><div class="tag">${c.tag}</div><h3>${c.n}</h3><p class="who">${c.who}</p><p>${c.what}</p></div>`).join('');
+
+  const ns='http://www.w3.org/2000/svg';
+  let s=190;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const grit=document.getElementById('grit');let g='';
+  for(let i=0;i<900;i++){const x=rnd()*1200,y=rnd()*700,r=rnd()*1.6+.3,l=rnd()>.5;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${l?'#3a3c40':'#111214'}"/>`}
+  grit.innerHTML=g;
+  let st='';for(let x=40;x<1200;x+=120){st+=`<rect x="${x}" y="0" width="7" height="110"/><rect x="${x}" y="590" width="7" height="110"/>`}
+  document.getElementById('stalls').innerHTML=st;
+  const pts=[[740,350],[1010,350],[585,195],[1165,195],[585,505],[1165,505],[875,195],[875,505]];
+  document.getElementById('cones').innerHTML=pts.map(p=>`<use href="#c" x="${p[0]}" y="${p[1]}"/>`).join('');
+
+  const scene=document.getElementById('scene');
+  const fade=scene.querySelector('.fadeL');
+  const mq=window.matchMedia('(min-width:1200px)');
+  const setFade=()=>{fade.style.display=mq.matches?'':'none'};
+  setFade();mq.addEventListener?.('change',setFade);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){try{scene.pauseAnimations();scene.setCurrentTime(2.2)}catch(e){}}
+
+  const form=document.getElementById('signup'),msg=document.getElementById('msg'),em=document.getElementById('email');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.textContent='Please enter a valid email address.';em.focus();return}
+    msg.textContent='Got it. (Mockup only: this form is not connected yet, so nothing was sent.)';
+    form.reset();
+  });
+}
+</script>
+</body>
+</html>
